@@ -1,0 +1,249 @@
+/* ── Field Selector ── */
+
+.field-selector-card {
+  max-height: calc(100vh - 120px);
+  display: flex;
+  flex-direction: column;
+}
+
+.field-selector-card .card-header {
+  flex-shrink: 0;
+}
+
+.field-counter {
+  margin-left: auto;
+  background: rgba(238, 49, 36, 0.15);
+  color: #ee3124;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ── Toolbar ── */
+
+.field-toolbar {
+  padding: 12px 20px;
+  border-bottom: 1px solid #2a2a4a;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  background: #1a1a2e;
+}
+
+.field-search {
+  flex: 1;
+  position: relative;
+}
+
+.search-input {
+  padding-right: 32px !important;
+  font-size: 13px !important;
+}
+
+.search-clear {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #9e9eb8;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.search-clear:hover {
+  background: #2a2a4a;
+  color: #e0e0e0;
+}
+
+.field-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* ── Categories ── */
+
+.field-categories {
+  overflow-y: auto;
+  flex: 1;
+  padding: 8px 0;
+}
+
+.field-category {
+  border-bottom: 1px solid #1e1e36;
+}
+
+.field-category:last-child {
+  border-bottom: none;
+}
+
+.category-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  user-select: none;
+}
+
+.category-header:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.category-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.expand-icon {
+  font-size: 12px;
+  color: #9e9eb8;
+  transition: transform 0.2s ease;
+  width: 14px;
+  text-align: center;
+}
+
+.expand-icon.expanded {
+  transform: rotate(90deg);
+}
+
+.category-icon {
+  font-size: 16px;
+}
+
+.category-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #e0e0e0;
+}
+
+.category-count {
+  font-size: 11px;
+  color: #666;
+  background: #0f0f1a;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.category-right {
+  display: flex;
+  align-items: center;
+}
+
+/* ── Fields ── */
+
+.category-fields {
+  padding: 4px 20px 12px 48px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 4px;
+}
+
+.field-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.field-item:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.field-label {
+  font-size: 13px;
+  color: #c0c0d0;
+  line-height: 1.3;
+}
+
+/* ── Custom Checkbox ── */
+
+.checkbox-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.checkbox-wrapper input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.checkmark {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  background: #0f0f1a;
+  border: 2px solid #3a3a5c;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.checkbox-wrapper input:checked + .checkmark {
+  background: #ee3124;
+  border-color: #ee3124;
+}
+
+.checkbox-wrapper input:checked + .checkmark::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 6px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.checkbox-wrapper input:indeterminate + .checkmark {
+  background: #ee3124;
+  border-color: #ee3124;
+}
+
+.checkbox-wrapper input:indeterminate + .checkmark::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 6px;
+  width: 8px;
+  height: 2px;
+  background: white;
+}
+
+.category-checkbox {
+  padding: 4px;
+}
+
+@media (max-width: 768px) {
+  .category-fields {
+    grid-template-columns: 1fr;
+    padding-left: 36px;
+  }
+
+  .field-toolbar {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .field-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}

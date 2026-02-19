@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CWAAP Config Mapper</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- ── Header ── -->
+    <header class="header">
+      <div class="header-content">
+        <div class="header-brand">
+          <div class="header-titles">
+            <span class="header-title">CWAAP Config Mapper</span>
+            <span class="header-subtitle">Cloud WAF Configuration Export Tool</span>
+          </div>
+        </div>
+        <span class="badge">Web Edition</span>
+      </div>
+    </header>
+
+    <!-- ── Main ── -->
+    <main class="app-main">
+      <div class="app-layout">
+
+        <!-- LEFT PANEL: Login + Export -->
+        <div class="left-panel">
+
+          <!-- Login Card -->
+          <div class="card">
+            <div class="card-header">
+              <span class="icon">🔐</span>
+              <h2>Cloud WAF Credentials</h2>
+            </div>
+            <div class="card-body">
+              <div class="form-group">
+                <label for="username">Username</label>
+                <input id="username" type="text" class="form-input" placeholder="Cloud WAF username" autocomplete="username" />
+              </div>
+              <div class="form-group">
+                <label for="password">Password</label>
+                <div class="password-wrapper">
+                  <input id="password" type="password" class="form-input" placeholder="Password" autocomplete="current-password" />
+                  <button type="button" class="password-toggle" id="pw-toggle">👁️</button>
+                </div>
+              </div>
+              <div class="form-divider"></div>
+              <div class="form-group">
+                <label for="tenant">Tenant Filter</label>
+                <input id="tenant" type="text" class="form-input" placeholder="ALL" value="ALL" />
+                <span class="form-hint">Enter tenant name or ALL</span>
+              </div>
+              <div class="form-group">
+                <label for="app-filter">Application Filter</label>
+                <input id="app-filter" type="text" class="form-input" placeholder="ALL" value="ALL" />
+                <span class="form-hint">Enter app name or ALL</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Export Card -->
+          <div class="card">
+            <div class="card-header">
+              <span class="icon">📊</span>
+              <h2>Export</h2>
+            </div>
+            <div class="card-body">
+              <div class="export-summary">
+                <div class="summary-item">
+                  <span class="summary-label">Selected Fields</span>
+                  <span class="summary-value" id="summary-fields">0</span>
+                </div>
+              </div>
+              <div class="export-buttons">
+                <button class="btn btn-primary btn-full" id="btn-export" disabled>
+                  📥 Export CSV
+                </button>
+                <button class="btn btn-secondary btn-full" id="btn-preview" disabled>
+                  👁️ Preview Data
+                </button>
+              </div>
+              <div id="status"></div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- RIGHT PANEL: Field Selector -->
+        <div class="right-panel">
+          <div class="card field-selector-card">
+            <div class="card-header">
+              <span class="icon">☑️</span>
+              <h2>Select Fields to Export</h2>
+              <div class="field-counter" id="field-count">0 / 0</div>
+            </div>
+            <div class="field-toolbar">
+              <div class="field-search">
+                <input type="text" class="form-input search-input" id="field-search" placeholder="Search fields..." />
+                <button class="search-clear" id="search-clear" style="display:none">&#10005;</button>
+              </div>
+              <div class="field-actions">
+                <button class="btn btn-sm btn-secondary" id="btn-select-all">Select All</button>
+                <button class="btn btn-sm btn-secondary" id="btn-deselect-all">Deselect All</button>
+              </div>
+            </div>
+
+            <!-- Dynamically populated by app.js -->
+            <div class="field-categories" id="field-categories">
+              <div style="padding:40px;text-align:center;color:#555">Loading fields...</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <footer class="app-footer">CWAAP Config Mapper &copy; 2026 — Radware</footer>
+
+    <!-- Preview Modal -->
+    <div id="preview-modal" class="modal" style="display:none">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Data Preview</h3>
+          <button class="modal-close" id="modal-close">&times;</button>
+        </div>
+        <div class="modal-body">
+          <table class="preview-table">
+            <thead id="preview-thead"></thead>
+            <tbody id="preview-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

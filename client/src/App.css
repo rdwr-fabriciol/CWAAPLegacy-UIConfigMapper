@@ -1,0 +1,257 @@
+/* ============================================================================
+   CWAAP Config Mapper - App Styles
+   ============================================================================ */
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 50%, #16213e 100%);
+}
+
+/* ── Layout ── */
+
+.app-main {
+  flex: 1;
+  padding: 24px 32px;
+  max-width: 1440px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.app-layout {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.left-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: sticky;
+  top: 24px;
+}
+
+.right-panel {
+  min-width: 0;
+}
+
+/* ── Footer ── */
+
+.app-footer {
+  text-align: center;
+  padding: 16px;
+  color: #666;
+  font-size: 12px;
+  border-top: 1px solid #1e1e3a;
+}
+
+/* ── Cards ── */
+
+.card {
+  background: #1a1a2e;
+  border: 1px solid #2a2a4a;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.3s ease;
+}
+
+.card:hover {
+  border-color: #3a3a5c;
+}
+
+.card-header {
+  padding: 16px 20px;
+  background: linear-gradient(135deg, #1e1e36 0%, #252545 100%);
+  border-bottom: 1px solid #2a2a4a;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-header h2 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #e0e0e0;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.card-header .icon {
+  font-size: 18px;
+}
+
+.card-body {
+  padding: 20px;
+}
+
+/* ── Form Elements ── */
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group:last-child {
+  margin-bottom: 0;
+}
+
+.form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: #9e9eb8;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 10px 14px;
+  background: #0f0f1a;
+  border: 1px solid #2a2a4a;
+  border-radius: 8px;
+  color: #e0e0e0;
+  font-size: 14px;
+  font-family: inherit;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.form-input:focus {
+  border-color: #ee3124;
+  box-shadow: 0 0 0 3px rgba(238, 49, 36, 0.15);
+}
+
+.form-input::placeholder {
+  color: #4a4a6c;
+}
+
+/* ── Buttons ── */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #ee3124 0%, #cc2a1f 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(238, 49, 36, 0.3);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #ff3d30 0%, #ee3124 100%);
+  box-shadow: 0 6px 20px rgba(238, 49, 36, 0.4);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: #2a2a4a;
+  color: #e0e0e0;
+  border: 1px solid #3a3a5c;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #3a3a5c;
+  border-color: #4a4a6c;
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 11px;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+/* ── Status Messages ── */
+
+.status-message {
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.status-message.success {
+  background: rgba(46, 204, 113, 0.1);
+  border: 1px solid rgba(46, 204, 113, 0.3);
+  color: #2ecc71;
+}
+
+.status-message.error {
+  background: rgba(238, 49, 36, 0.1);
+  border: 1px solid rgba(238, 49, 36, 0.3);
+  color: #ee3124;
+}
+
+.status-message.info {
+  background: rgba(52, 152, 219, 0.1);
+  border: 1px solid rgba(52, 152, 219, 0.3);
+  color: #3498db;
+}
+
+/* ── Loading ── */
+
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #ee3124;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.progress-text {
+  color: #9e9eb8;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+/* ── Responsive ── */
+
+@media (max-width: 1024px) {
+  .app-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .left-panel {
+    position: static;
+  }
+
+  .app-main {
+    padding: 16px;
+  }
+}
